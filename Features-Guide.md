@@ -62,18 +62,47 @@ Open the gear icon for a scrollable settings carousel:
 - **Performance** — on-device AI model download and benchmarks
 - **Privacy & region** — language, region gate, policy documents, consent
 - **Cloud** — sign-in, sync, delete cloud data
+- **Integrations** — Strava, Withings, Google Sheets connectors; migration import wizard
 
 Full list: [[Settings-and-Languages]].
+
+---
+
+## Third-party connectors
+
+Settings → **Integrations** pane (requires cloud sign-in; blocked in local-only mode):
+
+1. **Connect** opens provider OAuth (Strava activities, Withings vitals, Google Sheets).
+2. **Sync now** imports into daily logs using date-aware merge (existing fields are preserved).
+3. **Google Sheets** — configure spreadsheet URL plus import/export ranges; export appends recent logs.
+4. **Disconnect** revokes integration metadata and server-side tokens.
+
+Developer/operators: [docs/connectors/SETUP.md](https://github.com/Metaheurist/Rianell/blob/main/docs/connectors/SETUP.md).
 
 ---
 
 ## Export, print, and share
 
 - **Export** health logs as JSON (portable across web and mobile).
+- **Password-protected export** — encrypt your export file with a passphrase (minimum 12 characters); the file cannot be opened without it.
+- **QR handoff** — generate a short-lived encrypted QR code to share a view-only log summary with a clinician in-office (passphrase required, min 12 characters).
+- **Hosted share links** (cloud) — create a time-limited encrypted link you can send to a clinician or carer. Choose a date range, whether to include free-text notes and condition name, and set a password. The link is encrypted before upload; Rianell cannot read your data.
 - **Print** summary views where supported (web/PWA).
-- **Share** individual log entries (web).
 
 Import preview sanitises user content before display.
+
+---
+
+## App lock
+
+Protect Rianell with a local passcode. Two modes:
+
+| Mode | Requirement |
+|------|-------------|
+| **Passphrase** | 12+ characters, mixed case + number + special recommended |
+| **PIN** | 4–8 digits; simple sequences (1234, 0000) are blocked |
+
+Settings → Security lock. The passcode is stored only on your device.
 
 ---
 
