@@ -49,6 +49,19 @@ Fixed in recent releases — all tabs should refresh on locale change. If not:
 
 ---
 
+## Stuck on “Measuring performance…” at first start
+
+Fixed in **v2.2.1**. On older builds the boot CPU benchmark could pause at a low percentage (often **3% · Array throughput**) when the browser throttled animation frames during initial paint.
+
+1. **Wait up to ~20 seconds** — the boot watchdog should reveal the app automatically.
+2. **Hard refresh** after updating to the latest build.
+3. **Clear benchmark cache** (God mode → clear benchmark cache) only if the screen still never finishes after a refresh on v2.2.1+.
+4. **Console check:** `JSON.stringify(window.__rianellBootLog)` — include output when filing a bug.
+
+The benchmark result is cached in `localStorage` (`rianellPerfBenchmark`); once it completes or aborts, later loads skip the full suite.
+
+---
+
 ## Log cards won’t expand (web)
 
 Tap the day card header; expanded content uses CSS classes (not hidden inline). Update to latest web build from [[Downloads]].
@@ -74,7 +87,20 @@ Windows: `powershell -ExecutionPolicy Bypass -File .\server\launch-server.ps1`
 
 Check `PORT` / `HOST` in your local secrets file under `security/` (see [SECURITY.md](https://github.com/Metaheurist/Rianell/blob/main/docs/SECURITY.md)). Logs in `logs/` directory.
 
+`launch-server.ps1` runs `pip install -r requirements.txt` automatically. If the dashboard shows **pydantic-core** or import errors, click **Install requirements** on the Tools or Data tab.
+
 ---
+
+## Supabase “getaddrinfo failed” in server dashboard
+
+The Python server cannot resolve the hostname in `SUPABASE_URL`. This is a **configuration** issue, not a broken install.
+
+1. Open [Supabase Dashboard](https://app.supabase.com) → your project → **Project Settings → API**.
+2. Copy **Project URL** into `SUPABASE_URL` in `security/.env` (and keys as documented in [[Developer-Setup]]).
+3. Verify DNS: `nslookup your-project-ref.supabase.co` should return an address.
+4. Restart the server and click **Refresh** on the Overview or Data tab.
+
+The local PWA at `http://localhost:8080` still works without cloud sync.
 
 ## Where to report bugs
 

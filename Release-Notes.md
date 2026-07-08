@@ -1,6 +1,50 @@
 # Release Notes
 
-## Latest release (v2.1.7)
+## Latest release (v2.2.1)
+
+**Date:** 2026-07-08
+
+### Highlights
+
+- **Ask Rianell:** Offline replies now match your question topic (sleep, mood, patterns, fatigue, stress) instead of one canned line; close button and header polish.
+- **Mood tab:** Tap a history card to open day detail (full log, check-ins, day average); check-in icons scaled up for readability.
+- **Boot reliability:** First-start performance benchmark no longer hangs at “Array throughput” — watchdog aborts and reveals the app if the suite stalls.
+- **AI Analysis:** New Overview monitor and Trends & vitals heart/EKG chapter icons; trend metric icons clearer in light mode.
+- **Vitals:** BP heart SVG proportion fix; mobility bounce animation no longer freezes on +/- taps.
+
+See **v2.2.0** below for home 3D and server dashboard.
+
+---
+
+## Previous (v2.2.0)
+
+**Date:** 2026-07-06
+
+### Highlights
+
+- **Security:** Service worker rejects cross-origin push notification URLs; new CI guard blocks `eval` / unsafe sinks in PWA source.
+- **Cleanup:** Removed dead files (`print-styles.css`, `model-chunk-loader.js`, `first-run-wizard.js`) and archived legacy migration scripts.
+- **Structure:** Share modal extracted to `modules/share-modal.js` as a module-split proof pattern.
+- **i18n:** `home.chat.inputLabel` in all locales; community tips wait for catalog load before render.
+- **Wiki:** New API/Integrations and Accessibility pages.
+
+See **v2.1.8** below for the Visual System Upgrade.
+
+---
+
+## Previous (v2.1.8)
+
+**Date:** 2026-07-06
+
+### Highlights
+
+- **Visual System Upgrade:** Motion tokens, SVG sprite chrome, lazy WebGL ambient layer (home/mood/achievements).
+- **RN parity:** Reduce-motion honored on Home, AI, boot, and primary button screens.
+- **Home discovery:** AI chat cards replace legacy discovery modal.
+
+---
+
+## Previous (v2.1.7)
 
 **Date:** 2026-07-06
 
