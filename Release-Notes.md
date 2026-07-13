@@ -1,6 +1,36 @@
 # Release Notes
 
-## Latest release (v2.2.3)
+## Latest release (v2.2.7)
+
+**Date:** 2026-07-13
+
+### Highlights
+
+- **Dependencies:** Safer floors for Python (`pydantic`, `cryptography`, `watchdog`, `psycopg2-binary`) and npm (`@sentry/node`, `sharp`, Expo 55 patches). Kept `websockets<16` for Supabase realtime; pinned `react-native-screens` 4.25.2 for RN 0.83.
+- **Dependabot:** Ignores TypeScript 6+/7, jest-expo 56+, and websockets 16+ until coordinated upgrades.
+
+See **v2.2.6** below for avatar, goals, Ask Rianell gate, and CI/security fixes.
+
+---
+
+## Previous (v2.2.6)
+
+**Date:** 2026-07-13
+
+### Highlights
+
+- **Companion avatar:** Meet-your-companion / Settings character no longer shows a browser broken-image placeholder above the glyph. Generated avatars render inline with hardened paint tokens.
+- **Goals progress:** Seven-day pillars and day chips scale to each day’s target %, so incomplete days no longer look “stuck” incomplete.
+- **Ask Rianell:** Chat opens only when AI is enabled and the on-device model is ready; otherwise you are prompted to enable and download. Devices that cannot run on-device LLM get guided generic replies.
+- **Nav icons:** AI Analysis and Overview chapter icons are larger so they read clearly beside other tabs.
+- **Copy:** User-facing em dashes replaced with hyphens across locales and AI suggestions.
+- **CI / supply chain:** Node 24–native GitHub Actions artifacts; MobSF action pin fixed; Dependabot ignores unsafe Expo/Babel/RTL majors; OpenTelemetry CVE-2026-54285 cleared via `@opentelemetry/core@2.9.0`; Transformers.js Vault false-positive neutralized.
+
+See **v2.2.5** for settings button contrast and **v2.2.4** for theme mint-leak fixes.
+
+---
+
+## Previous (v2.2.4)
 
 **Date:** 2026-07-13
 
