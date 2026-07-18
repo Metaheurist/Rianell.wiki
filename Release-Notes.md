@@ -1,6 +1,24 @@
 # Release Notes
 
-## Latest release (v2.2.20)
+## Latest release (v2.2.23)
+
+**Ask Rianell polish** - On larger screens the Ask Rianell chat now opens centred on screen instead of docked to the side where it could look offset or clipped. The "Ask anything about my logs" card gets a tidy compass icon, and the redundant "Press Enter to ask" hint under the input is gone.
+
+**Readable boot-recovery message** - If the app takes unusually long to start (after ~22 seconds) it shows a recovery message with a Reload button. In light mode that text was previously light-on-light and hard to read; it now sits on a dark panel so it's always legible.
+
+Hard-refresh after deploy for `styles.css?v=159` and `app.js?v=72`.
+
+## Previous (v2.2.22)
+
+**Weather cloud no longer hidden on phones** - On medium-width phones (about 481-768px) the header's weather cloud could sit behind the fixed goals/bug/settings buttons in the top-right corner. The home header now drops below those buttons so the cloud is fully visible.
+
+## Previous (v2.2.21)
+
+**Brain icon for AI Analysis** - The AI Analysis tab now uses a clean line-art brain that matches the weight and style of the other navigation icons. The active tab still gives it a gentle pulse.
+
+See **v2.2.20** below for value-reactive metric animations, the clearer pain severity picker, and the smoother AI model download.
+
+## Previous (v2.2.20)
 
 **Metric animations that react to your value** - In the log wizard, the stiffness gear spins faster and pulses harder the stiffer you feel; joint pain pulses more urgently with higher pain; the swelling balloon gently floats (bobbing higher as swelling rises); the fatigue battery has a crisper outline; and the sleep moon fills from a thin crescent to a full moon as sleep quality goes up.
 
